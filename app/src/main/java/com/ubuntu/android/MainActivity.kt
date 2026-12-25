@@ -94,10 +94,17 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun runSetup() {
-        if (shellProcess == null) {
-            startShell()
+        appendOutput("=== Ubuntu Android Terminal Setup ===\n")
+        uiScope.launch(Dispatchers.IO) {
+            val ok = ubuntuManager.downloadAndInstallUbuntu { msg ->
+                uiScope.launch(Dispatchers.Main) { appendOutput(msg) }
+            }
+            if (ok) {
+                withContext(Dispatchers.Main) {
+                    appendOutput("[info] Tap 'Start Shell' to launch.\n")
+                }
+            }
         }
-        sendCommand("sh ${ubuntuManager.setupScript.absolutePath}")
     }
 
     private fun submitInput() {
