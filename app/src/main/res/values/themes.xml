@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.UbuntuAndroidTerminal" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">#E95420</item>
+        <item name="android:statusBarColor">#0D1117</item>
+        <item name="android:navigationBarColor">#0D1117</item>
+    </style>
+</resources>
