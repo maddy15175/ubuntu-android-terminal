@@ -151,6 +151,11 @@ class UbuntuManager(private val context: Context) {
         pb.redirectErrorStream(true)
         pb.environment()["UBUNTU_ROOTFS"] = rootfsDir.absolutePath
         pb.environment()["SETUP_SCRIPT"] = setupScript.absolutePath
+        pb.environment()["PROOT_TMP_DIR"] = context.cacheDir.absolutePath
+        val loaderBinary = File(context.applicationInfo.nativeLibraryDir, "libproot-loader.so")
+        if (loaderBinary.exists()) {
+            pb.environment()["PROOT_LOADER"] = loaderBinary.absolutePath
+        }
         return pb.start()
     }
 }
