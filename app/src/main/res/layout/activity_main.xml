@@ -2,72 +2,95 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0D1117"
+    android:background="#000000"
     android:orientation="vertical"
-    android:padding="10dp">
+    android:padding="6dp">
 
+    <!-- Top Action Bar -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:paddingBottom="8dp">
+        android:paddingBottom="4dp">
 
         <Button
             android:id="@+id/btnUpload"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="4dp"
+            android:layout_height="38dp"
+            android:layout_marginEnd="3dp"
             android:layout_weight="1"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
             android:text="@string/action_upload"
-            android:textSize="11sp" />
+            android:textSize="10sp" />
+
+        <Button
+            android:id="@+id/btnBoot"
+            android:layout_width="0dp"
+            android:layout_height="38dp"
+            android:layout_marginEnd="3dp"
+            android:layout_weight="1"
+            android:backgroundTint="#238636"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:text="@string/action_boot"
+            android:textSize="10sp" />
 
         <Button
             android:id="@+id/btnDelete"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="4dp"
+            android:layout_height="38dp"
+            android:layout_marginEnd="3dp"
             android:layout_weight="1"
             android:backgroundTint="#DA3633"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
             android:text="@string/action_delete"
-            android:textSize="11sp" />
+            android:textSize="10sp" />
 
         <Button
             android:id="@+id/btnStart"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="4dp"
+            android:layout_height="38dp"
+            android:layout_marginEnd="3dp"
             android:layout_weight="1"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
             android:text="@string/action_start"
-            android:textSize="11sp" />
+            android:textSize="10sp" />
 
         <Button
             android:id="@+id/btnClear"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="38dp"
             android:layout_weight="1"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
             android:text="@string/action_clear"
-            android:textSize="11sp" />
+            android:textSize="10sp" />
     </LinearLayout>
 
+    <!-- Uploaded Image Status Bar -->
     <TextView
         android:id="@+id/isoStatusText"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="6dp"
-        android:background="#161B22"
+        android:layout_marginBottom="4dp"
+        android:background="#0D1117"
         android:fontFamily="monospace"
-        android:padding="8dp"
+        android:padding="6dp"
         android:text="Uploaded Images: None"
         android:textColor="#FFA657"
-        android:textSize="12sp" />
+        android:textSize="11sp" />
 
+    <!-- Termux-style Terminal Output -->
     <ScrollView
         android:id="@+id/terminalScroll"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:background="#161B22"
-        android:padding="10dp">
+        android:background="#000000"
+        android:padding="8dp">
 
         <TextView
             android:id="@+id/terminalOutput"
@@ -76,13 +99,46 @@
             android:fontFamily="monospace"
             android:textColor="#E6EDF3"
             android:textIsSelectable="true"
-            android:textSize="13sp" />
+            android:textSize="12.5sp" />
     </ScrollView>
 
+    <!-- Termux-style Extra Keys Bar -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#161B22"
+        android:paddingVertical="3dp"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingHorizontal="2dp">
+
+            <Button android:id="@+id/keyEsc" style="?android:attr/borderlessButtonStyle" android:layout_width="wrap_content" android:layout_height="34dp" android:minWidth="46dp" android:text="ESC" android:textColor="#E6EDF3" android:textSize="11sp" />
+            <Button android:id="@+id/keyTab" style="?android:attr/borderlessButtonStyle" android:layout_width="wrap_content" android:layout_height="34dp" android:minWidth="46dp" android:text="TAB" android:textColor="#E6EDF3" android:textSize="11sp" />
+            <Button android:id="@+id/keyCtrl" style="?android:attr/borderlessButtonStyle" android:layout_width="wrap_content" android:layout_height="34dp" android:minWidth="50dp" android:text="CTRL" android:textColor="#E6EDF3" android:textSize="11sp" />
+            <Button android:id="@+id/keyAlt" style="?android:attr/borderlessButtonStyle" android:layout_width="wrap_content" android:layout_height="34dp" android:minWidth="46dp" android:text="ALT" android:textColor="#E6EDF3" android:textSize="11sp" />
+            <Button android:id="@+id/keyCtrlC" style="?android:attr/borderlessButtonStyle" android:layout_width="wrap_content" android:layout_height="34dp" android:minWidth="44dp" android:text="^C" android:textColor="#FF7B72" android:textSize="11sp" />
+            <Button android:id="@+id/keyUp" style="?android:attr/borderlessButtonStyle" android:layout_width="wrap_content" android:layout_height="34dp" android:minWidth="40dp" android:text="↑" android:textColor="#E6EDF3" android:textSize="14sp" />
+            <Button android:id="@+id/keyDown" style="?android:attr/borderlessButtonStyle" android:layout_width="wrap_content" android:layout_height="34dp" android:minWidth="40dp" android:text="↓" android:textColor="#E6EDF3" android:textSize="14sp" />
+            <Button android:id="@+id/keyLeft" style="?android:attr/borderlessButtonStyle" android:layout_width="wrap_content" android:layout_height="34dp" android:minWidth="40dp" android:text="←" android:textColor="#E6EDF3" android:textSize="14sp" />
+            <Button android:id="@+id/keyRight" style="?android:attr/borderlessButtonStyle" android:layout_width="wrap_content" android:layout_height="34dp" android:minWidth="40dp" android:text="→" android:textColor="#E6EDF3" android:textSize="14sp" />
+            <Button android:id="@+id/keyPipe" style="?android:attr/borderlessButtonStyle" android:layout_width="wrap_content" android:layout_height="34dp" android:minWidth="38dp" android:text="|" android:textColor="#E6EDF3" android:textSize="13sp" />
+            <Button android:id="@+id/keySlash" style="?android:attr/borderlessButtonStyle" android:layout_width="wrap_content" android:layout_height="34dp" android:minWidth="38dp" android:text="/" android:textColor="#E6EDF3" android:textSize="13sp" />
+            <Button android:id="@+id/keyDash" style="?android:attr/borderlessButtonStyle" android:layout_width="wrap_content" android:layout_height="34dp" android:minWidth="38dp" android:text="-" android:textColor="#E6EDF3" android:textSize="14sp" />
+            <Button android:id="@+id/keyTilde" style="?android:attr/borderlessButtonStyle" android:layout_width="wrap_content" android:layout_height="34dp" android:minWidth="38dp" android:text="~" android:textColor="#E6EDF3" android:textSize="13sp" />
+            <Button android:id="@+id/keyHome" style="?android:attr/borderlessButtonStyle" android:layout_width="wrap_content" android:layout_height="34dp" android:minWidth="50dp" android:text="HOME" android:textColor="#E6EDF3" android:textSize="11sp" />
+            <Button android:id="@+id/keyEnd" style="?android:attr/borderlessButtonStyle" android:layout_width="wrap_content" android:layout_height="34dp" android:minWidth="46dp" android:text="END" android:textColor="#E6EDF3" android:textSize="11sp" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <!-- Command Input Row -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
+        android:layout_marginTop="4dp"
         android:orientation="horizontal">
 
         <EditText
@@ -90,22 +146,25 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:background="#161B22"
+            android:background="#0D1117"
             android:fontFamily="monospace"
             android:hint="@string/hint_command"
             android:imeOptions="actionSend"
             android:inputType="textNoSuggestions"
-            android:padding="10dp"
+            android:padding="9dp"
             android:textColor="#E6EDF3"
             android:textColorHint="#6E7681"
             android:textSize="13sp" />
 
         <Button
             android:id="@+id/btnSend"
-            android:layout_width="wrap_content"
+            android:layout_width="52dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="6dp"
-            android:text="@string/action_send" />
+            android:layout_marginStart="4dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:text="@string/action_send"
+            android:textSize="16sp" />
     </LinearLayout>
 
 </LinearLayout>

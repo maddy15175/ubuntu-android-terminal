@@ -1,9 +1,10 @@
 <resources>
     <string name="app_name">Ubuntu Terminal</string>
     <string name="action_upload">Upload ISO</string>
-    <string name="action_delete">Delete ISO</string>
+    <string name="action_boot">Boot</string>
+    <string name="action_delete">Delete</string>
     <string name="action_start">Shell</string>
     <string name="action_clear">Clear</string>
-    <string name="action_send">Run</string>
-    <string name="hint_command">Enter command (ls, rm, etc.)…</string>
+    <string name="action_send">↵</string>
+    <string name="hint_command">Enter command…</string>
 </resources>
