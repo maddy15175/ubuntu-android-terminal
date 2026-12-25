@@ -1,9 +1,9 @@
 <resources>
     <string name="app_name">Ubuntu Terminal</string>
-    <string name="action_setup">Setup</string>
-    <string name="action_start">Start Shell</string>
-    <string name="action_gui">GUI (VNC)</string>
+    <string name="action_upload">Upload ISO</string>
+    <string name="action_delete">Delete ISO</string>
+    <string name="action_start">Shell</string>
     <string name="action_clear">Clear</string>
     <string name="action_send">Run</string>
-    <string name="hint_command">Enter Ubuntu command…</string>
+    <string name="hint_command">Enter command (ls, rm, etc.)…</string>
 </resources>

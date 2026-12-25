@@ -4,21 +4,31 @@
     android:layout_height="match_parent"
     android:background="#0D1117"
     android:orientation="vertical"
-    android:padding="8dp">
+    android:padding="10dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:paddingBottom="6dp">
+        android:paddingBottom="8dp">
 
         <Button
-            android:id="@+id/btnSetup"
+            android:id="@+id/btnUpload"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginEnd="4dp"
             android:layout_weight="1"
-            android:text="@string/action_setup"
+            android:text="@string/action_upload"
+            android:textSize="11sp" />
+
+        <Button
+            android:id="@+id/btnDelete"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="4dp"
+            android:layout_weight="1"
+            android:backgroundTint="#DA3633"
+            android:text="@string/action_delete"
             android:textSize="11sp" />
 
         <Button
@@ -31,15 +41,6 @@
             android:textSize="11sp" />
 
         <Button
-            android:id="@+id/btnGui"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="4dp"
-            android:layout_weight="1"
-            android:text="@string/action_gui"
-            android:textSize="11sp" />
-
-        <Button
             android:id="@+id/btnClear"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -47,6 +48,18 @@
             android:text="@string/action_clear"
             android:textSize="11sp" />
     </LinearLayout>
+
+    <TextView
+        android:id="@+id/isoStatusText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="6dp"
+        android:background="#161B22"
+        android:fontFamily="monospace"
+        android:padding="8dp"
+        android:text="Uploaded Images: None"
+        android:textColor="#FFA657"
+        android:textSize="12sp" />
 
     <ScrollView
         android:id="@+id/terminalScroll"
