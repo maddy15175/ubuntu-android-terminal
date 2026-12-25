@@ -6,14 +6,24 @@ import android.provider.OpenableColumns
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
+import java.net.HttpURLConnection
+import java.net.URL
 
 /**
- * Manages uploaded Linux images/ISOs inside the app's private storage.
+ * Manages Ubuntu rootfs (direct download from GitHub Releases) and optional Linux images.
  */
 class UbuntuManager(private val context: Context) {
 
+    companion object {
+        const val GITHUB_ROOTFS_URL =
+            "https://github.com/maddy15175/ubuntu-android-terminal/releases/download/v1.0.6/ubuntu-base-24.04.5-base-arm64.tar.gz"
+    }
+
     val imagesDir: File = File(context.filesDir, "linux-images")
     val rootfsDir: File = File(context.filesDir, "ubuntu-rootfs")
+
+    val isUbuntuInstalled: Boolean
+        get() = File(rootfsDir, "bin/bash").exists()
 
     init {
         if (!imagesDir.exists()) imagesDir.mkdirs()

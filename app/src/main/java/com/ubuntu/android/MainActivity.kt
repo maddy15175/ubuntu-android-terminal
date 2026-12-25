@@ -67,7 +67,7 @@ class MainActivity : AppCompatActivity() {
             pickIsoLauncher.launch(arrayOf("*/*"))
         }
         findViewById<Button>(R.id.btnBoot).setOnClickListener {
-            showBootDialog()
+            runDirectUbuntu()
         }
         findViewById<Button>(R.id.btnDelete).setOnClickListener {
             showDeleteIsoDialog()
@@ -87,9 +87,8 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        appendOutput("Ubuntu Android Terminal v1.0.5\n")
-        appendOutput("Termux-style extra keys enabled (ESC, TAB, CTRL, ALT, ^C, arrows).\n")
-        appendOutput("Tap 'Upload ISO' to import a Linux image, then 'Boot' or 'Shell'.\n\n")
+        appendOutput("Ubuntu Android Terminal v1.0.7\n")
+        appendOutput("Tap 'Boot' to directly download & run Ubuntu from GitHub (no upload needed).\n\n")
         refreshIsoStatus()
         startShell()
     }
@@ -138,6 +137,23 @@ class MainActivity : AppCompatActivity() {
                 "• ${file.name} ($mb MB)"
             }
             isoStatusText.text = "Uploaded Images (${images.size}):\n$summary"
+        }
+    }
+
+    private fun runDirectUbuntu() {
+        appendOutput("=== Direct Ubuntu Setup (GitHub Release) ===\n")
+        uiScope.launch(Dispatchers.IO) {
+            val ok = ubuntuManager.downloadAndExtractFromGitHub { msg ->
+                uiScope.launch(Dispatchers.Main) { appendOutput(msg) }
+            }
+            if (ok) {
+                withContext(Dispatchers.Main) {
+                    shellProcess?.destroy()
+                    shellProcess = null
+                    shellWriter = null
+                    startShell()
+                }
+            }
         }
     }
 
