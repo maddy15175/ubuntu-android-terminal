@@ -56,7 +56,7 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        appendOutput("Ubuntu Android Terminal v1.0.0\n")
+        appendOutput("Ubuntu Android Terminal v1.0.2\n")
         appendOutput("Status: ${if (ubuntuManager.isInstalled) "Ubuntu rootfs detected" else "Not installed (tap Setup)"}\n")
         appendOutput("Tap 'Start Shell' to begin.\n\n")
     }

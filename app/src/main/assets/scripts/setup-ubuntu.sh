@@ -3,7 +3,7 @@
 set -e
 
 ROOTFS="${UBUNTU_ROOTFS:-$HOME/ubuntu-rootfs}"
-UBUNTU_URL="https://cdimage.ubuntu.com/ubuntu-base/releases/24.04/release/ubuntu-base-24.04.1-base-arm64.tar.gz"
+UBUNTU_URL="https://cdimage.ubuntu.com/ubuntu-base/releases/24.04/release/ubuntu-base-24.04.5-base-arm64.tar.gz"
 ARCHIVE="$ROOTFS/ubuntu-base.tar.gz"
 
 echo "=== Ubuntu Android Terminal Setup ==="

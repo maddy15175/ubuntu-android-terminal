@@ -14,8 +14,10 @@ import java.net.URL
 class UbuntuManager(private val context: Context) {
 
     companion object {
+        const val UBUNTU_RELEASE_DIR =
+            "https://cdimage.ubuntu.com/ubuntu-base/releases/24.04/release/"
         const val UBUNTU_URL =
-            "https://cdimage.ubuntu.com/ubuntu-base/releases/24.04/release/ubuntu-base-24.04.1-base-arm64.tar.gz"
+            "https://cdimage.ubuntu.com/ubuntu-base/releases/24.04/release/ubuntu-base-24.04.5-base-arm64.tar.gz"
     }
 
     val rootfsDir: File = File(context.filesDir, "ubuntu-rootfs")
